@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html class="atlas-theme" data-theme="dark" lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="/assets/atlas-theme.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎾 网球日报 · 翻页杂志</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Noto+Sans+SC:wght@300;400;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#0b0b14;font-family:'Noto Sans SC',sans-serif;min-height:100vh;overflow-x:hidden;color:#fff;}
+
+/* ── Magazine Cover ── */
+.cover{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px 20px;
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(180deg, #0b0b14 0%, #14142a 40%, #0f1a3a 70%, #0b0b14 100%);
+}
+.cover::before{
+    content:'';
+    position:absolute;inset:0;
+    background:radial-gradient(ellipse at 25% 30%, rgba(255,107,53,0.08) 0%, transparent 50%),
+               radial-gradient(ellipse at 75% 60%, rgba(0,198,255,0.06) 0%, transparent 50%);
+    animation:drift 25s ease-in-out infinite;
+}
+@keyframes drift{0%,100%{transform:translate(0,0);}50%{transform:translate(-20px,15px);}}
+.cover-label{
+    font-family:'Playfair Display',serif;
+    font-size:12px;letter-spacing:10px;text-transform:uppercase;
+    color:rgba(255,255,255,0.15);margin-bottom:20px;position:relative;
+}
+.cover-title{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(48px,10vw,120px);
+    font-weight:900;line-height:1;
+    background:linear-gradient(135deg,#ff6b35 0%,#f7c948 30%,#00c6ff 70%,#0072ff 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    letter-spacing:6px;position:relative;margin-bottom:10px;
+}
+.cover-number{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(20px,3vw,36px);
+    color:rgba(255,255,255,0.06);
+    font-style:italic;margin-bottom:30px;position:relative;
+}
+.cover-date{
+    font-size:14px;color:rgba(255,255,255,0.25);
+    letter-spacing:4px;position:relative;
+}
+.cover-divider{
+    width:60px;height:1px;background:rgba(255,255,255,0.1);
+    margin:25px auto;position:relative;
+}
+.cover-tags{
+    display:flex;gap:20px;font-size:11px;
+    color:rgba(255,255,255,0.2);letter-spacing:2px;position:relative;flex-wrap:wrap;justify-content:center;
+}
+
+/* ── Magazine Content ── */
+.content{
+    max-width:1100px;margin:0 auto;padding:60px 20px 0;
+}
+
+/* Page divider */
+.page-divider{
+    text-align:center;margin:0 auto 50px;padding-top:20px;
+    position:relative;
+}
+.page-divider::before{
+    content:'';display:block;width:80px;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,0.1),transparent);
+    margin:0 auto 15px;
+}
+.page-divider span{
+    font-family:'Playfair Display',serif;font-style:italic;
+    font-size:13px;color:rgba(255,255,255,0.15);letter-spacing:3px;
+}
+
+/* Stat cards */
+.stats{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:16px;margin-bottom:50px;
+}
+.stat-card{
+    background:rgba(255,255,255,0.02);
+    border:1px solid rgba(255,255,255,0.04);
+    border-radius:14px;padding:24px;text-align:center;
+    transition:all .3s;
+}
+.stat-card:hover{border-color:rgba(255,255,255,0.08);}
+.stat-card .stat-num{
+    font-family:'Playfair Display',serif;
+    font-size:26px;font-weight:700;
+    background:linear-gradient(135deg,#f7c948,#ff6b35);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.stat-card .stat-label{font-size:11px;color:rgba(255,255,255,0.25);margin-top:6px;letter-spacing:1px;}
+
+/* Section heading */
+.section-head{
+    display:flex;align-items:center;gap:14px;margin-bottom:22px;
+}
+.section-head h2{
+    font-family:'Playfair Display',serif;
+    font-size:26px;font-weight:700;color:#fff;white-space:nowrap;
+}
+.section-head .line{
+    flex:1;height:1px;
+    background:linear-gradient(90deg,rgba(255,255,255,0.08),transparent);
+}
+.pill{
+    padding:3px 14px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:2px;color:#fff;
+}
+.pill.atp{background:linear-gradient(135deg,#00c6ff,#0072ff);}
+.pill.wta{background:linear-gradient(135deg,#ff6b35,#e85d2c);}
+
+/* Ranking table */
+.card{
+    background:rgba(255,255,255,0.02);
+    border:1px solid rgba(255,255,255,0.04);
+    border-radius:16px;padding:18px 20px;
+    margin-bottom:45px;
+    animation:pageIn .7s ease-out;
+}
+@keyframes pageIn{
+    from{opacity:0;transform:perspective(600px) rotateY(6deg) translateX(15px);}
+    to{opacity:1;transform:perspective(600px) rotateY(0) translateX(0);}
+}
+table{width:100%;border-collapse:collapse;}
+th{text-align:left;padding:10px 14px;font-size:10px;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,0.18);border-bottom:1px solid rgba(255,255,255,0.03);font-weight:400;}
+td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,0.015);color:rgba(255,255,255,0.78);font-size:15px;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(255,255,255,0.02);}
+.rank{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:rgba(255,255,255,0.25);width:40px;}
+.fc{font-size:19px;width:32px;}
+.pname{font-weight:600;}
+.pts{font-family:'Playfair Display',serif;text-align:right;color:rgba(255,255,255,0.42);}
+.chg-cell{width:45px;text-align:center;}
+.chg{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;}
+.chg.up{color:#4ade80;background:rgba(74,222,128,0.08);}
+.chg.down{color:#f87171;background:rgba(248,113,113,0.08);}
+.chg.same{color:rgba(255,255,255,0.15);}
+.top3 td{font-size:16px!important;padding:16px 14px!important;}
+.top3 .rank{font-size:20px!important;}
+#r1{background:linear-gradient(90deg,rgba(255,215,0,0.035),transparent)!important;}
+#r1 .rank,#r1 .pname{color:#ffd700!important;}
+#r2{background:linear-gradient(90deg,rgba(192,192,192,0.035),transparent)!important;}
+#r2 .rank,#r2 .pname{color:#c0c0c0!important;}
+#r3{background:linear-gradient(90deg,rgba(205,127,50,0.035),transparent)!important;}
+#r3 .rank,#r3 .pname{color:#daa520!important;}
+
+/* Magazine footer */
+.footer{
+    text-align:center;padding:60px 20px 40px;
+    color:rgba(255,255,255,0.08);font-size:11px;letter-spacing:1px;
+}
+.footer .ball{font-size:32px;display:block;margin-bottom:12px;animation:bounce 2s ease-in-out infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+
+@media(max-width:600px){
+    td{padding:10px 8px;font-size:13px;}
+    .rank{font-size:14px;width:28px;}
+    .section-head h2{font-size:20px;}
+    .stats{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+<script>
+(function(){
+  if(document.querySelector('.atlas-nav')) return;
+  var nav = document.createElement('nav');
+  nav.className = 'atlas-nav';
+  nav.innerHTML = '<div class="atlas-nav-inner"><a href="/" class="atlas-nav-logo">ATLAS</a><div class="atlas-nav-links"><a href="/">首页</a><a href="https://github.com/atlas" target="_blank">GitHub</a><button class="atlas-theme-toggle" onclick="AtlasTheme.toggle()" title="切换主题">🌙</button></div></div>';
+  document.body.insertBefore(nav, document.body.firstChild);
+  var spacer = document.createElement('div');
+  spacer.style.height = '60px';
+  document.body.insertBefore(spacer, nav.nextSibling);
+})();
+</script>
+
+<!-- ═══ COVER PAGE ═══ -->
+<section class="cover">
+    <div class="cover-label">🎾 The Daily Rally</div>
+    <h1 class="cover-title">TENNIS<br>DAILY</h1>
+    <div class="cover-number">— Issue № 42 —</div>
+    <div class="cover-divider"></div>
+    <p class="cover-date">WEDNESDAY · 29 APRIL 2026</p>
+    <div class="cover-tags">
+        <span>ATP RANKINGS</span>
+        <span>·</span>
+        <span>WTA RANKINGS</span>
+        <span>·</span>
+        <span>TOP 10</span>
+    </div>
+</section>
+
+<!-- ═══ INSIDE ═══ -->
+<div class="content">
+
+<div class="page-divider"><span>✦ Inside This Issue ✦</span></div>
+
+<!-- Stats -->
+<div class="stats">
+    <div class="stat-card">
+        <div class="stat-num">🎯 Jannik</div>
+        <div class="stat-label">ATP World №1 · 13,350 pts</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-num">🎯 Aryna</div>
+        <div class="stat-label">WTA World №1 · 10,895 pts</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-num">390</div>
+        <div class="stat-label">ATP Gap ①→②</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-num">2,395</div>
+        <div class="stat-label">WTA Gap ①→②</div>
+    </div>
+</div>
+
+<!-- ATP -->
+<div class="section-head">
+    <span class="pill atp">ATP</span>
+    <h2>Men''s Singles Top 10</h2>
+    <div class="line"></div>
+</div>
+<div class="card">
+    <table>
+        <thead><tr><th>Rank</th><th></th><th>Player</th><th>Points</th><th>±</th></tr></thead>
+        <tbody><tr id="rank1" class="top3"><td class="rank">#1</td><td class="flag-cell">🇮🇹</td><td class="player-name">Jannik Sinner</td><td class="points">13,350</td><td class="change-cell"><span class="change same">—</span></td></tr><tr id="rank2" class="top3"><td class="rank">#2</td><td class="flag-cell">🇪🇸</td><td class="player-name">Carlos Alcaraz</td><td class="points">12,960</td><td class="change-cell"><span class="change same">—</span></td></tr><tr id="rank3" class="top3"><td class="rank">#3</td><td class="flag-cell">🇩🇪</td><td class="player-name">Alexander Zverev</td><td class="points">5,255</td><td class="change-cell"><span class="change same">—</span></td></tr><tr><td class="rank">#4</td><td class="flag-cell">🇷🇸</td><td class="player-name">Novak Djokovic</td><td class="points">4,710</td><td class="change-cell"><span class="change same">—</span></td></tr><tr><td class="rank">#5</td><td class="flag-cell">🇨🇦</td><td class="player-name">Felix Auger-Aliassime</td><td class="points">4,100</td><td class="change-cell"><span class="change same">—</span></td></tr><tr><td class="rank">#6</td><td class="flag-cell">🇺🇸</td><td class="player-name">Ben Shelton</td><td class="points">4,070</td><td class="change-cell"><span class="change same">—</span></td></tr><tr><td class="rank">#7</td><td class="flag-cell">🇺🇸</td><td class="player-name">Taylor Fritz</td><td class="points">3,870</td><td class="change-cell"><span class="change up">▲1</span></td></tr><tr><td class="rank">#8</td><td class="flag-cell">🇦🇺</td><td class="player-name">Alex de Minaur</td><td class="points">3,845</td><td class="change-cell"><span class="change down">▼1</span></td></tr><tr><td class="rank">#9</td><td class="flag-cell">🇮🇹</td><td class="player-name">Lorenzo Musetti</td><td class="points">3,715</td><td class="change-cell"><span class="change same">—</span></td></tr><tr><td class="rank">#10</td><td class="flag-cell">🇷🇺</td><td class="player-name">Daniil Medvedev</td><td class="points">3,560</td><td class="change-cell"><span class="change same">—</span></td></tr></tbody>
+    </table>
+</div>
+
+<!-- WTA -->
+<div class="section-head">
+    <span class="pill wta">WTA</span>
+    <h2>Women''s Singles Top 10</h2>
+    <div class="line"></div>
+</div>
+<div class="card">
+    <table>
+        <thead><tr><th>Rank</th><th></th><th>Player</th><th>Points</th><th>±</th></tr></thead>
+        <tbody><tr id="rank1" class="top3"><td class="rank">#1</td><td class="flag-cell">🇧🇾</td><td class="player-name">Aryna Sabalenka</td><td class="points">10,895</td><td class="change-cell"><span class="change same">—</span></td></tr><tr id="rank2" class="top3"><td class="rank">#2</td><td class="flag-cell">🇰🇿</td><td class="player-name">Elena Rybakina</td><td class="points">8,500</td><td class="change-cell"><span class="change same">—</span></td></tr><tr id="rank3" class="top3"><td class="rank">#3</td><td class="flag-cell">🇺🇸</td><td class="player-name">Coco Gauff</td><td class="points">7,279</td><td class="change-cell"><span class="change same">—</span></td></tr><tr><td class="rank">#4</td><td class="flag-cell">🇵🇱</td><td class="player-name">Iga Swiatek</td><td class="points">7,273</td><td class="change-cell"><span class="change same">—</span></td></tr><tr><td class="rank">#5</td><td class="flag-cell">🇺🇸</td><td class="player-name">Jessica Pegula</td><td class="points">6,136</td><td class="change-cell"><span class="change same">—</span></td></tr><tr><td class="rank">#6</td><td class="flag-cell">🇺🇸</td><td class="player-name">Amanda Anisimova</td><td class="points">5,995</td><td class="change-cell"><span class="change same">—</span></td></tr><tr><td class="rank">#7</td><td class="flag-cell">🇺🇦</td><td class="player-name">Elina Svitolina</td><td class="points">3,910</td><td class="change-cell"><span class="change same">—</span></td></tr><tr><td class="rank">#8</td><td class="flag-cell">🇷🇺</td><td class="player-name">Mirra Andreeva</td><td class="points">3,746</td><td class="change-cell"><span class="change up">▲1</span></td></tr><tr><td class="rank">#9</td><td class="flag-cell">🇮🇹</td><td class="player-name">Jasmine Paolini</td><td class="points">3,722</td><td class="change-cell"><span class="change down">▼1</span></td></tr><tr><td class="rank">#10</td><td class="flag-cell">🇨🇦</td><td class="player-name">Victoria Mboko</td><td class="points">3,531</td><td class="change-cell"><span class="change same">—</span></td></tr></tbody>
+    </table>
+</div>
+
+</div>
+
+<footer class="footer">
+    <span class="ball">🎾</span>
+    <p>Powered by Atlas AI · Data from ATP / WTA Official Rankings</p>
+    <p style="margin-top:5px;font-size:9px;letter-spacing:2px;">TENNIS DAILY · MAGAZINE STYLE</p>
+</footer>
+
+<footer class="atlas-footer"><div class="atlas-footer-inner"><p style="margin-bottom:8px;"><a href="https://beian.miit.gov.cn/" target="_blank">陕ICP备2026008411号</a></p><p>Copyright &copy; 2016-2026 Atlas. All rights reserved.</p></div></footer><script src="/assets/atlas-theme.js"></script>
+</body>
+</html>
